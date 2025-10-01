@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coach On The Move – Online Coaching for Travelers</title>
+    <meta name="description" content="Online fitness coaching built for travelers: custom programs, nutrition, accountability. Train anywhere—stay consistent everywhere." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN (for quick start). For production, consider self-hosting via PostCSS build. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+            colors: {
+              primary: {
+                DEFAULT: '#22c55e', // green accent
+                dark: '#16a34a'
+              },
+              ink: '#0B0B0F',
+              muted: '#8A8F98'
+            },
+            boxShadow: {
+              glow: '0 0 0 2px rgb(34 197 94 / 15%), 0 8px 30px rgb(2 6 23 / .3)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Smooth scrolling */
+      html { scroll-behavior: smooth; }
+      /* Simple fade-up animation */
+      .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+      .reveal.show { opacity: 1; transform: translateY(0); }
+      /* Glass effect */
+      .glass { backdrop-filter: blur(10px); background: rgba(11,11,15,.6); }
+    </style>
+    <!-- Open Graph -->
+    <meta property="og:title" content="Coach On The Move – Online Coaching for Travelers" />
+    <meta property="og:description" content="Custom programs & accountability that fit your flights, hotels, and life on the go." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-cover.jpg" />
+    
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Coach On The Move",
+      "jobTitle": "Online Fitness Coach",
+      "url": "https://yourdomain.com",
+      "sameAs": ["https://instagram.com/yourhandle"],
+      "makesOffer": [{
+        "@type": "Offer",
+        "name": "Online Coaching",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      }]
+    }
+    </script>
+  </head>
+  <body class="bg-ink text-white font-sans">
+    <!-- NAVBAR -->
+    <header class="fixed top-0 inset-x-0 z-50">
+      <div class="mx-auto max-w-7xl px-4">
+        <nav class="mt-4 flex items-center justify-between rounded-2xl glass border border-white/10 p-2">
+          <a href="#home" class="flex items-center gap-2">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/20">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M6 18L18 6"/></svg>
+            </span>
+            <span class="text-lg font-semibold tracking-tight">Coach On The Move</span>
+          </a>
+          <div class="hidden md:flex items-center gap-6 text-sm">
+            <a href="#about" class="hover:text-primary">About</a>
+            <a href="#services" class="hover:text-primary">Coaching</a>
+            <a href="#transformations" class="hover:text-primary">Transformations</a>
+            <a href="#travel" class="hover:text-primary">Travel Fit</a>
+            <a href="#pricing" class="hover:text-primary">Pricing</a>
+            <a href="#faq" class="hover:text-primary">FAQ</a>
+            <a href="#apply" class="inline-flex items-center rounded-xl bg-primary px-4 py-2 font-semibold text-ink hover:bg-primary-dark shadow-glow">Apply</a>
+          </div>
+          <button id="navBtn" class="md:hidden rounded-xl border border-white/10 p-2 hover:bg-white/5" aria-label="Toggle menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </nav>
+        <div id="mobileNav" class="md:hidden hidden mt-2 rounded-2xl glass border border-white/10 p-2">
+          <div class="grid gap-2 text-sm">
+            <a href="#about" class="rounded-xl px-3 py-2 hover:bg-white/5">About</a>
+            <a href="#services" class="rounded-xl px-3 py-2 hover:bg-white/5">Coaching</a>
+            <a href="#transformations" class="rounded-xl px-3 py-2 hover:bg-white/5">Transformations</a>
+            <a href="#travel" class="rounded-xl px-3 py-2 hover:bg-white/5">Travel Fit</a>
+            <a href="#pricing" class="rounded-xl px-3 py-2 hover:bg-white/5">Pricing</a>
+            <a href="#faq" class="rounded-xl px-3 py-2 hover:bg-white/5">FAQ</a>
+            <a href="#apply" class="rounded-xl bg-primary/10 px-3 py-2 hover:bg-primary/20">Apply</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="relative min-h-[92vh] flex items-center">
+      <div class="absolute inset-0">
+        <!-- Replace with your best travel+gym image -->
+        <img src="https://images.unsplash.com/photo-1571907480495-8d8340f81e66?q=80&w=2000&auto=format&fit=crop" alt="Travel training" class="h-full w-full object-cover opacity-30"/>
+      </div>
+      <div class="relative mx-auto max-w-7xl px-4 py-32">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">
+            <span class="h-2 w-2 rounded-full bg-primary"></span> Train anywhere. Stay consistent everywhere.
+          </span>
+          <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-black leading-tight">
+            Elite Online Coaching for <span class="text-primary">Travellers</span>
+          </h1>
+          <p class="mt-4 text-lg text-white/80">Custom workouts, travel‑proof nutrition, and relentless accountability so your physique improves—no matter the timezone.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#apply" class="inline-flex items-center rounded-2xl bg-primary px-6 py-3 font-semibold text-ink hover:bg-primary-dark shadow-glow">Apply for Coaching</a>
+            <a href="#services" class="inline-flex items-center rounded-2xl border border-white/15 px-6 py-3 font-semibold hover:bg-white/5">See how it works</a>
+          </div>
+          <div class="mt-10 flex items-center gap-6 text-white/70 text-sm">
+            <div>✈️ 100% travel‑friendly</div>
+            <div>🏋️‍♂️ Minimal & gym setups</div>
+            <div>🍽️ Flexible nutrition</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="py-10 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 opacity-80">
+        <div class="text-center text-xs">As seen in</div>
+        <div class="text-center text-xs">MEN'S HEALTH*</div>
+        <div class="text-center text-xs">SHAPE*</div>
+        <div class="text-center text-xs">MUSCLE & FITNESS*</div>
+        <div class="text-center text-xs">TRAVEL FIT PODCAST*</div>
+        <div class="text-center text-xs">*placeholders</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24">
+      <div class="mx-auto max-w-7xl px-4 grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?q=80&w=1600&auto=format&fit=crop" alt="Coach" class="w-full h-[420px] object-cover rounded-3xl border border-white/10"/>
+        </div>
+        <div class="reveal">
+          <h2 class="text-3xl md:text-4xl font-extrabold">Hey, I’m <span class="text-primary">[Your Name]</span></h2>
+          <p class="mt-4 text-white/80">I help busy travelers build muscle, stay lean, and perform at their best—without sacrificing trips, food, or fun. My coaching blends science-backed programming with real-world travel experience.</p>
+          <div class="mt-6 grid sm:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-white/10 p-4">
+              <div class="text-2xl font-black">300+</div>
+              <div class="text-sm text-white/70">Clients transformed</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 p-4">
+              <div class="text-2xl font-black">40+</div>
+              <div class="text-sm text-white/70">Countries trained in</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 p-4">
+              <div class="text-2xl font-black">0</div>
+              <div class="text-sm text-white/70">Excuses accepted 😉</div>
+            </div>
+          </div>
+          <div class="mt-8">
+            <a href="#apply" class="inline-flex items-center rounded-2xl bg-white px-6 py-3 font-semibold text-ink hover:bg-white/90">Start your application</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS / SERVICES -->
+    <section id="services" class="py-24 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4">
+        <h2 class="text-center text-3xl md:text-4xl font-extrabold">How Coaching Works</h2>
+        <p class="mt-3 text-center text-white/70 max-w-2xl mx-auto">Simple systems that travel with you.</p>
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+          <div class="reveal rounded-3xl border border-white/10 p-6">
+            <div class="text-xl font-bold">1) Deep Intake</div>
+            <p class="mt-2 text-white/70">Goals, schedule, travel patterns, injuries—so your plan fits real life.</p>
+          </div>
+          <div class="reveal rounded-3xl border border-white/10 p-6">
+            <div class="text-xl font-bold">2) Custom Plan</div>
+            <p class="mt-2 text-white/70">Gym & minimal‑equipment versions, progressive overload, deloads, and travel weeks.</p>
+          </div>
+          <div class="reveal rounded-3xl border border-white/10 p-6">
+            <div class="text-xl font-bold">3) Accountability</div>
+            <p class="mt-2 text-white/70">Weekly check‑ins, habit tracking, and fast adjustments when flights change.</p>
+          </div>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-3 gap-6">
+          <!-- Offer Cards -->
+          <div class="reveal rounded-3xl border border-white/10 p-6 flex flex-col">
+            <div class="text-sm text-primary font-semibold">Starter</div>
+            <h3 class="mt-2 text-2xl font-bold">Travel‑Fit Blueprint</h3>
+            <p class="mt-2 text-white/70">4‑week program, gym + hotel variants, macro guide, one call.</p>
+            <ul class="mt-4 text-sm text-white/80 space-y-2 list-disc list-inside">
+              <li>2 training templates (gym & minimal)</li>
+              <li>Macro & meal examples for travel</li>
+              <li>1 onboarding call (30 min)</li>
+            </ul>
+            <div class="mt-6 font-black text-2xl">$149</div>
+            <a href="#apply" class="mt-auto inline-flex justify-center rounded-xl bg-primary px-4 py-2 font-semibold text-ink hover:bg-primary-dark shadow-glow">Choose Blueprint</a>
+          </div>
+
+          <div class="reveal rounded-3xl border border-white/10 p-6 flex flex-col">
+            <div class="text-sm text-primary font-semibold">Most Popular</div>
+            <h3 class="mt-2 text-2xl font-bold">1:1 Online Coaching</h3>
+            <p class="mt-2 text-white/70">Fully tailored training & nutrition with weekly check‑ins.</p>
+            <ul class="mt-4 text-sm text-white/80 space-y-2 list-disc list-inside">
+              <li>Custom periodized plan</li>
+              <li>Weekly feedback & adjustments</li>
+              <li>Unlimited chat (Mon–Fri)</li>
+            </ul>
+            <div class="mt-6 font-black text-2xl">$199/mo</div>
+            <a href="#apply" class="mt-auto inline-flex justify-center rounded-xl bg-primary px-4 py-2 font-semibold text-ink hover:bg-primary-dark shadow-glow">Start Coaching</a>
+          </div>
+
+          <div class="reveal rounded-3xl border border-white/10 p-6 flex flex-col">
+            <div class="text-sm text-primary font-semibold">Premium</div>
+            <h3 class="mt-2 text-2xl font-bold">VIP Performance</h3>
+            <p class="mt-2 text-white/70">High‑touch support for executives/creators with intense travel.</p>
+            <ul class="mt-4 text-sm text-white/80 space-y-2 list-disc list-inside">
+              <li>Bi‑weekly calls</li>
+              <li>White‑glove habit & sleep coaching</li>
+              <li>Priority same‑day adjustments</li>
+            </ul>
+            <div class="mt-6 font-black text-2xl">$499/mo</div>
+            <a href="#apply" class="mt-auto inline-flex justify-center rounded-xl bg-primary px-4 py-2 font-semibold text-ink hover:bg-primary-dark shadow-glow">Go VIP</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSFORMATIONS -->
+    <section id="transformations" class="py-24">
+      <div class="mx-auto max-w-7xl px-4">
+        <h2 class="text-center text-3xl md:text-4xl font-extrabold">Client Transformations</h2>
+        <p class="mt-3 text-center text-white/70 max-w-2xl mx-auto">Real results from people with real travel schedules.</p>
+        <div class="mt-12 grid sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <!-- Replace images with your before/after -->
+          <figure class="reveal rounded-3xl overflow-hidden border border-white/10">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1300&auto=format&fit=crop" class="h-64 w-full object-cover" alt="Transformation 1"/>
+            <figcaption class="p-4 text-sm text-white/80">Alex – 12 weeks on the road, −6kg fat, +2kg lean mass.</figcaption>
+          </figure>
+          <figure class="reveal rounded-3xl overflow-hidden border border-white/10">
+            <img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1300&auto=format&fit=crop" class="h-64 w-full object-cover" alt="Transformation 2"/>
+            <figcaption class="p-4 text-sm text-white/80">Priya – Stayed consistent across 5 countries, hit first pull‑up.</figcaption>
+          </figure>
+          <figure class="reveal rounded-3xl overflow-hidden border border-white/10">
+            <img src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?q=80&w=1300&auto=format&fit=crop" class="h-64 w-full object-cover" alt="Transformation 3"/>
+            <figcaption class="p-4 text-sm text-white/80">Marco – Jet‑lag protocol + nutrition made travel gains possible.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL FIT CONTENT -->
+    <section id="travel" class="py-24 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 grid md:grid-cols-2 gap-12 items-start">
+        <div class="reveal">
+          <h2 class="text-3xl md:text-4xl font-extrabold">Travel‑Fit Resources</h2>
+          <p class="mt-3 text-white/80">Guides, quick workouts, and checklists to keep you dialed on the move.</p>
+
+          <div class="mt-6 space-y-4">
+            <a href="#" class="block rounded-2xl border border-white/10 p-4 hover:bg-white/5">
+              <div class="font-semibold">The 20‑Minute Hotel Room Workout</div>
+              <div class="text-sm text-white/70">No equipment. All intention.</div>
+            </a>
+            <a href="#" class="block rounded-2xl border border-white/10 p-4 hover:bg-white/5">
+              <div class="font-semibold">Airport Nutrition: 7 High‑Protein Options</div>
+              <div class="text-sm text-white/70">What to grab, what to skip.</div>
+            </a>
+            <a href="#" class="block rounded-2xl border border-white/10 p-4 hover:bg-white/5">
+              <div class="font-semibold">Jet‑Lag Playbook</div>
+              <div class="text-sm text-white/70">Sleep, light, and training timing for performance.</div>
+            </a>
+          </div>
+        </div>
+        <div class="reveal rounded-3xl border border-white/10 p-6">
+          <div class="text-sm text-primary font-semibold">Free Download</div>
+          <h3 class="mt-2 text-2xl font-bold">7‑Day Travel‑Friendly Training Plan</h3>
+          <p class="mt-2 text-white/70">Drop your email and I’ll send the plan + weekly travel‑fit tips.</p>
+          <!-- Email capture via Formspree/Mailchimp: replace action URL -->
+          <form class="mt-6 grid gap-3" method="POST" action="https://formspree.io/f/your-form-id">
+            <input type="email" name="email" required placeholder="you@email.com" class="w-full rounded-xl bg-white/5 px-4 py-3 outline-none border border-white/10 focus:border-primary" />
+            <button type="submit" class="rounded-xl bg-primary px-5 py-3 font-semibold text-ink hover:bg-primary-dark shadow-glow">Email me the plan</button>
+            <p class="text-xs text-white/50">By subscribing you agree to receive emails. Unsubscribe anytime.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING STRIP -->
+    <section id="pricing" class="py-24">
+      <div class="mx-auto max-w-7xl px-4">
+        <h2 class="text-center text-3xl md:text-4xl font-extrabold">Simple Pricing</h2>
+        <p class="mt-3 text-center text-white/70 max-w-2xl mx-auto">Choose the level of support you need. Upgrade or pause anytime.</p>
+        <div class="mt-10 grid md:grid-cols-3 gap-6">
+          <div class="reveal rounded-3xl border border-white/10 p-6">
+            <div class="text-lg font-bold">Blueprint</div>
+            <div class="mt-2 text-3xl font-black">$149</div>
+            <p class="mt-2 text-white/70">One‑time</p>
+          </div>
+          <div class="reveal rounded-3xl border border-white/10 p-6">
+            <div class="text-lg font-bold">1:1 Coaching</div>
+            <div class="mt-2 text-3xl font-black">$199</div>
+            <p class="mt-2 text-white/70">per month</p>
+          </div>
+          <div class="reveal rounded-3xl border border-white/10 p-6">
+            <div class="text-lg font-bold">VIP Performance</div>
+            <div class="mt-2 text-3xl font-black">$499</div>
+            <p class="mt-2 text-white/70">per month</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4">
+        <h2 class="text-center text-3xl md:text-4xl font-extrabold">FAQ</h2>
+        <div class="mt-10 grid md:grid-cols-2 gap-6">
+          <details class="reveal rounded-2xl border border-white/10 p-4">
+            <summary class="font-semibold cursor-pointer">I travel a lot. Can I actually make progress?</summary>
+            <p class="mt-2 text-white/70">Yes. We build dual versions of your plan (gym + minimal). You’ll progress with simple metrics and weekly adjustments.</p>
+          </details>
+          <details class="reveal rounded-2xl border border-white/10 p-4">
+            <summary class="font-semibold cursor-pointer">Do I need a gym?</summary>
+            <p class="mt-2 text-white/70">No. Minimal equipment plans are included. If you have gym access, we’ll optimize for it.</p>
+          </details>
+          <details class="reveal rounded-2xl border border-white/10 p-4">
+            <summary class="font-semibold cursor-pointer">What’s included in check‑ins?</summary>
+            <p class="mt-2 text-white/70">Form review, load progression, habit & sleep review, and adjustments for upcoming travel.</p>
+          </details>
+          <details class="reveal rounded-2xl border border-white/10 p-4">
+            <summary class="font-semibold cursor-pointer">Can I cancel anytime?</summary>
+            <p class="mt-2 text-white/70">Absolutely. Coaching is month‑to‑month. Pause when travel peaks, resume when ready.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLY / CONTACT -->
+    <section id="apply" class="py-24">
+      <div class="mx-auto max-w-3xl px-4">
+        <div class="rounded-3xl border border-white/10 p-6 reveal">
+          <h2 class="text-3xl md:text-4xl font-extrabold">Apply for Coaching</h2>
+          <p class="mt-3 text-white/70">Tell me about your goals and travel. I’ll reply in 24–48h with next steps.</p>
+          <!-- Replace action URL with your Formspree/Backend endpoint -->
+          <form class="mt-6 grid gap-4" method="POST" action="https://formspree.io/f/your-form-id">
+            <div class="grid md:grid-cols-2 gap-3">
+              <input class="rounded-xl bg-white/5 px-4 py-3 outline-none border border-white/10 focus:border-primary" name="name" placeholder="Full name" required/>
+              <input class="rounded-xl bg-white/5 px-4 py-3 outline-none border border-white/10 focus:border-primary" name="email" type="email" placeholder="Email" required/>
+            </div>
+            <input class="rounded-xl bg-white/5 px-4 py-3 outline-none border border-white/10 focus:border-primary" name="instagram" placeholder="Instagram (optional)"/>
+            <textarea class="rounded-xl bg-white/5 px-4 py-3 outline-none border border-white/10 focus:border-primary" name="goals" rows="5" placeholder="Share your goals + upcoming travel (dates, locations, frequency)" required></textarea>
+            <button type="submit" class="rounded-xl bg-primary px-6 py-3 font-semibold text-ink hover:bg-primary-dark shadow-glow">Submit application</button>
+          </form>
+          <div class="mt-4 text-sm text-white/60">Prefer a call? <a href="#" class="text-primary underline">Book on Calendly</a> (replace link).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-white/60 text-sm">© <span id="year"></span> Coach On The Move. All rights reserved.</div>
+        <div class="flex items-center gap-4 text-white/70 text-sm">
+          <a href="#" class="hover:text-primary">Instagram</a>
+          <a href="#" class="hover:text-primary">YouTube</a>
+          <a href="#" class="hover:text-primary">Privacy</a>
+          <a href="#" class="hover:text-primary">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+      // Mobile nav toggle
+      const navBtn = document.getElementById('navBtn');
+      const mobileNav = document.getElementById('mobileNav');
+      navBtn?.addEventListener('click', () => mobileNav.classList.toggle('hidden'));
+
+      // Reveal on scroll
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('show'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
